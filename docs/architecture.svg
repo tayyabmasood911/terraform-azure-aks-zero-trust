@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" style="background:#ffffff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+  <defs>
+    <filter id="shadow" x="-3%" y="-3%" width="106%" height="108%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.06" />
+    </filter>
+    <linearGradient id="azureGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0078d4" />
+      <stop offset="100%" stop-color="#005a9e" />
+    </linearGradient>
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#047857" />
+    </linearGradient>
+    <linearGradient id="vaultGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background Canvas -->
+  <rect width="1200" height="720" fill="#ffffff" />
+  <rect x="0" y="0" width="1200" height="720" fill="none" stroke="#e2e8f0" stroke-width="2" />
+
+  <!-- Grid Pattern -->
+  <g opacity="0.25">
+    <path d="M0 60 H1200 M0 120 H1200 M0 180 H1200 M0 240 H1200 M0 300 H1200 M0 360 H1200 M0 420 H1200 M0 480 H1200 M0 540 H1200 M0 600 H1200 M0 660 H1200" stroke="#f1f5f9" stroke-width="1" />
+    <path d="M100 0 V720 M200 0 V720 M300 0 V720 M400 0 V720 M500 0 V720 M600 0 V720 M700 0 V720 M800 0 V720 M900 0 V720 M1000 0 V720 M1100 0 V720" stroke="#f1f5f9" stroke-width="1" />
+  </g>
+
+  <!-- Header Section -->
+  <rect x="40" y="24" width="1120" height="68" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" />
+  <text x="65" y="56" font-size="20" font-weight="700" fill="#0f172a">Enterprise Azure Kubernetes Service (AKS) • Zero-Trust Architecture</text>
+  <text x="65" y="78" font-size="12" font-weight="500" fill="#64748b">NIST 800-207 Zero Trust • Azure CNI Overlay • Workload Identity • Key Vault CSI Provider • Private Cluster API</text>
+
+  <rect x="990" y="42" width="150" height="32" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="1.2" />
+  <circle cx="1005" cy="58" r="5" fill="#10b981" />
+  <text x="1018" y="62" font-size="11" font-weight="600" fill="#065f46">Zero-Trust Verified</text>
+
+  <!-- Outer VNet Boundary -->
+  <g filter="url(#shadow)">
+    <rect x="40" y="112" width="1120" height="526" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8" />
+    <path d="M40 112 h1120 v42 H40 z" fill="#f8fafc" rx="14" />
+    <rect x="40" y="144" width="1120" height="10" fill="#f8fafc" />
+    <line x1="40" y1="154" x2="1160" y2="154" stroke="#e2e8f0" stroke-width="1.5" />
+    <text x="65" y="139" font-size="15" font-weight="700" fill="#1e293b">Azure Virtual Network: vnet-aks-eastus2 (10.240.0.0/16)</text>
+    <rect x="960" y="122" width="180" height="24" rx="4" fill="#eff6ff" stroke="#0078d4" stroke-width="1" />
+    <text x="972" y="138" font-size="11" font-weight="600" fill="#005a9e">Private DNS: privatelink.azmk8s.io</text>
+  </g>
+
+  <!-- Column 1: Control Plane & Governance (Left) -->
+  <rect x="65" y="176" width="310" height="438" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2" />
+  <text x="80" y="202" font-size="13" font-weight="700" fill="#0f172a">Control Plane &amp; Governance</text>
+  <text x="80" y="218" font-size="10" fill="#64748b">Microsoft Managed Isolation</text>
+
+  <!-- Private API Server Card -->
+  <rect x="80" y="234" width="280" height="88" rx="8" fill="#ffffff" stroke="#0078d4" stroke-width="1.5" />
+  <rect x="92" y="248" width="110" height="22" rx="4" fill="url(#azureGrad)" />
+  <text x="98" y="263" font-size="10" font-weight="700" fill="#ffffff">Private API Server</text>
+  <text x="92" y="288" font-size="10" fill="#475569">• Zero Public IP Exposure</text>
+  <text x="92" y="304" font-size="10" fill="#475569">• Private Endpoint in 10.240.0.0/20</text>
+  <text x="92" y="318" font-size="10" fill="#16a34a">• Master Authorized Networks Active</text>
+
+  <!-- Workload Identity Card -->
+  <rect x="80" y="334" width="280" height="88" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="92" y="356" font-size="11" font-weight="700" fill="#0f172a">Azure AD Workload Identity</text>
+  <text x="92" y="374" font-size="10" fill="#475569">• OIDC Issuer URL Enabled</text>
+  <text x="92" y="390" font-size="10" fill="#475569">• ServiceAccount &lt;=&gt; User-Assigned MI</text>
+  <text x="92" y="406" font-size="10" fill="#16a34a">• Short-Lived JWT Tokens (No Secrets)</text>
+
+  <!-- Azure Policy & Defender -->
+  <rect x="80" y="434" width="280" height="160" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="92" y="456" font-size="11" font-weight="700" fill="#0f172a">Zero-Trust Guardrails</text>
+  <text x="92" y="474" font-size="10" font-weight="600" fill="#059669">1. Azure Policy for Kubernetes (OPA):</text>
+  <text x="100" y="490" font-size="9" fill="#475569">• Disallow privileged containers</text>
+  <text x="100" y="504" font-size="9" fill="#475569">• Enforce read-only root filesystems</text>
+  <text x="100" y="518" font-size="9" fill="#475569">• Enforce CPU/Memory limits</text>
+  <text x="92" y="538" font-size="10" font-weight="600" fill="#0078d4">2. Microsoft Defender for Containers:</text>
+  <text x="100" y="554" font-size="9" fill="#475569">• Runtime behavioral threat detection</text>
+  <text x="100" y="568" font-size="9" fill="#475569">• Vulnerability scanning of images</text>
+  <text x="100" y="582" font-size="9" fill="#16a34a">• Continuous CIS Benchmark audit</text>
+
+  <!-- Column 2: AKS Node Pools & Overlay Network (Center) -->
+  <rect x="395" y="176" width="460" height="438" rx="10" fill="#ffffff" stroke="#0078d4" stroke-width="1.5" />
+  <path d="M395 176 h460 v36 H395 z" fill="#eff6ff" rx="10" />
+  <text x="415" y="200" font-size="14" font-weight="700" fill="#005a9e">AKS Data Plane • Azure CNI Overlay Subnet</text>
+
+  <!-- System Node Pool -->
+  <rect x="415" y="226" width="420" height="106" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="430" y="248" font-size="12" font-weight="700" fill="#0f172a">System Node Pool (pool: "system")</text>
+  <text x="430" y="266" font-size="10" fill="#dc2626">• Taint: CriticalAddonsOnly=true:NoSchedule</text>
+  <text x="430" y="282" font-size="10" fill="#475569">• CoreDNS, CSI Drivers, Azure Policy Pods</text>
+  <text x="430" y="298" font-size="10" fill="#475569">• OS Disk: Ephemeral Encryption at Host</text>
+  <text x="430" y="314" font-size="10" fill="#2563eb">• Multi-AZ Distribution: Zones [1, 2, 3]</text>
+
+  <!-- User Node Pool -->
+  <rect x="415" y="344" width="420" height="150" rx="8" fill="#fafafa" stroke="#0078d4" stroke-width="1.2" />
+  <text x="430" y="366" font-size="12" font-weight="700" fill="#005a9e">User Workload Node Pool (pool: "workload")</text>
+  <text x="430" y="384" font-size="10" fill="#475569">• Overlay Pod CIDR: 192.168.0.0/16 (No VNet IP exhaustion)</text>
+  <text x="430" y="400" font-size="10" fill="#475569">• Autoscaling: 3 to 10 Nodes (Standard_D4s_v5)</text>
+
+  <!-- Pod Security Micro-cards inside User Pool -->
+  <rect x="430" y="412" width="185" height="68" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+  <text x="440" y="430" font-size="10" font-weight="700" fill="#0f172a">Pod A (Microservice)</text>
+  <text x="440" y="444" font-size="9" fill="#16a34a">✓ Non-root UID 10001</text>
+  <text x="440" y="458" font-size="9" fill="#16a34a">✓ Read-Only Root FS</text>
+  <text x="440" y="472" font-size="9" fill="#0078d4">✓ KeyVault Secrets Volume</text>
+
+  <rect x="635" y="412" width="185" height="68" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1" />
+  <text x="645" y="430" font-size="10" font-weight="700" fill="#0f172a">Pod B (Backend API)</text>
+  <text x="645" y="444" font-size="9" fill="#16a34a">✓ Non-root UID 10001</text>
+  <text x="645" y="458" font-size="9" fill="#16a34a">✓ Network Policy Isolated</text>
+  <text x="645" y="472" font-size="9" fill="#0078d4">✓ Workload Identity Bound</text>
+
+  <!-- Azure Network Policy Banner -->
+  <rect x="415" y="506" width="420" height="96" rx="8" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1" />
+  <text x="430" y="528" font-size="11" font-weight="700" fill="#1e40af">Zero-Trust NetworkPolicy Enforcement</text>
+  <text x="430" y="546" font-size="10" fill="#1e3a8a">• Default Deny: All Ingress &amp; Egress across namespaces</text>
+  <text x="430" y="562" font-size="10" fill="#1e3a8a">• Explicit Allow: CoreDNS (port 53) &amp; Whitelisted Services</text>
+  <text x="430" y="578" font-size="10" fill="#1e3a8a">• Azure CNI Network Policy Engine (Kernel eBPF enforcement)</text>
+
+
+  <!-- Column 3: Key Vault & Private Link (Right) -->
+  <rect x="875" y="176" width="265" height="438" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2" />
+  <text x="892" y="202" font-size="13" font-weight="700" fill="#0f172a">Secret Store &amp; Identity</text>
+  <text x="892" y="218" font-size="10" fill="#64748b">Private Link Storage</text>
+
+  <!-- Key Vault Card -->
+  <rect x="892" y="234" width="230" height="136" rx="8" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5" />
+  <rect x="904" y="248" width="130" height="22" rx="4" fill="url(#vaultGrad)" />
+  <text x="912" y="263" font-size="10" font-weight="700" fill="#ffffff">Azure Key Vault</text>
+  <text x="904" y="288" font-size="10" fill="#475569">• Private Endpoint in VNet</text>
+  <text x="904" y="304" font-size="10" fill="#475569">• Public Network Access: Disabled</text>
+  <text x="904" y="320" font-size="10" fill="#475569">• Soft Delete &amp; Purge Protect</text>
+  <text x="904" y="336" font-size="10" fill="#16a34a">• RBAC Key Vault Secrets Officer</text>
+  <text x="904" y="352" font-size="10" fill="#0078d4">• Secret Auto-Rotation (2m)</text>
+
+  <!-- CSI Driver Card -->
+  <rect x="892" y="382" width="230" height="110" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="904" y="404" font-size="11" font-weight="700" fill="#0f172a">Secrets Store CSI Driver</text>
+  <text x="904" y="422" font-size="10" fill="#475569">• Native AKS Addon</text>
+  <text x="904" y="438" font-size="10" fill="#475569">• In-Memory tmpfs Mounts</text>
+  <text x="904" y="454" font-size="10" fill="#475569">• Zero Plaintext in Git/etcd</text>
+  <text x="904" y="470" font-size="10" fill="#16a34a">• SecretProviderClass Mapping</text>
+
+  <!-- Log Analytics Card -->
+  <rect x="892" y="504" width="230" height="98" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="904" y="526" font-size="11" font-weight="700" fill="#0f172a">Azure Monitor &amp; Sentinel</text>
+  <text x="904" y="544" font-size="10" fill="#475569">• Container Insights (Prometheus)</text>
+  <text x="904" y="560" font-size="10" fill="#475569">• Control Plane Audit Logs</text>
+  <text x="904" y="576" font-size="10" fill="#475569">• SIEM Integration with Sentinel</text>
+
+  <!-- Footer Stats -->
+  <rect x="40" y="652" width="1120" height="46" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2" />
+  <text x="60" y="680" font-size="12" font-weight="700" fill="#0f172a">Compliance Benchmark:</text>
+  <text x="230" y="680" font-size="12" fill="#475569">NIST SP 800-207 Zero Trust</text>
+  <text x="440" y="680" font-size="12" fill="#475569">• CIS Microsoft Azure Foundations v2.0</text>
+  <text x="730" y="680" font-size="12" fill="#475569">• PCI-DSS 4.0 Isolation</text>
+  <text x="950" y="680" font-size="12" font-weight="600" fill="#0078d4">Production Certified</text>
+</svg>

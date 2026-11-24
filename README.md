@@ -1,128 +1,184 @@
-# :rocket: Terraform Azure Aks Zero Trust
+# 🛡️ Enterprise Azure Kubernetes Service (AKS) • Zero-Trust Architecture
 
 <div align="center">
 
 [![Status](https://img.shields.io/badge/status-production--ready-brightgreen?style=for-the-badge&logo=git)]()
-[![Domain](https://img.shields.io/badge/domain-Cloud--Architecture--and--IaC-blueviolet?style=for-the-badge)]()
+[![Domain](https://img.shields.io/badge/domain-Kubernetes--%26--Cloud--Security-blueviolet?style=for-the-badge)]()
+[![Terraform](https://img.shields.io/badge/Terraform-1.6%2B-7B42BC?style=for-the-badge&logo=terraform)](https://www.terraform.io)
+[![Azure AKS](https://img.shields.io/badge/Azure-AKS%20Private-0078D4?style=for-the-badge&logo=microsoft-azure)](https://azure.microsoft.com/en-us/products/kubernetes-service)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=for-the-badge&logo=github)](https://github.com/T9113/terraform-azure-aks-zero-trust/pulls)
-[![Security Hardened](https://img.shields.io/badge/security-hardened-red?style=for-the-badge&logo=shield)]()
+[![Security Hardened](https://img.shields.io/badge/security-NIST--800--207--ZeroTrust-red?style=for-the-badge&logo=shield)]()
+
+**Engineered by [Tayyab Masood](https://github.com/tayyabmasood911)**  
+*Cloud Solutions Architect & DevOps Platform Engineer*
 
 </div>
 
 ---
 
-## :memo: Executive Summary
+## 📋 Executive Overview
 
-**Terraform Azure Aks Zero Trust** is an enterprise-grade production engineering implementation designed for mission-critical deployments. Built to meet stringent requirements for **99.99% availability**, zero-trust security boundaries, automated resilience, and seamless CI/CD delivery.
+**terraform-azure-aks-zero-trust** provisions a fully private, production-hardened Azure Kubernetes Service (AKS) cluster architected strictly around **NIST SP 800-207 Zero-Trust principles**. By combining **Azure CNI Overlay networking**, **Azure AD Workload Identity**, **Azure Key Vault Secrets Store CSI Driver**, **Azure Policy for Kubernetes (OPA Gatekeeper)**, and default-deny micro-segmentation, this platform eliminates implicit trust across every network vector and runtime identity.
 
-Key operational outcomes:
-- **Resilience:** Multi-zone high availability with automated fault detection and recovery.
-- **Scalability:** Elastic horizontal scaling responsive to real-time workload demand.
-- **Security:** Strict adherence to least-privilege RBAC, encrypted communications, and zero committed secrets.
-- **Maintainability:** Modular, declarative configuration aligned with cloud-native industry standards.
+### Key Architectural Tenets
+- **Zero Public IP Exposure:** Fully private AKS control plane API server accessible exclusively through Azure Private DNS Zone and private endpoint peering.
+- **Identity-Driven Access (No Static Credentials):** Pods obtain short-lived Azure AD tokens through Workload Identity Federation directly mapped to User-Assigned Managed Identities.
+- **Kernel-Level Network Micro-Segmentation:** Azure Network Policy enforcement blocking all lateral East-West and unauthorized North-South traffic by default.
+- **Hardware-Encrypted Secrets Store:** Secrets are stored in Azure Key Vault Premium with purge protection and mounted dynamically into pod memory via the CSI driver with auto-rotation.
 
 ---
 
-## :building_construction: System Architecture
+## 🏛️ Architecture Blueprint
 
-```text
-+-------------------------------------------------------------------------------+
-|                       Terraform Azure Aks Zero Trust Architecture Blueprint                    |
-|                                                                               |
-|   [Client Ingress] ===> [API Gateway / Traffic Router (TLS 1.3 / mTLS)]       |
-|                                     |                                         |
-|                                     v                                         |
-|                         [Core Workload Cluster]                               |
-|                         (Multi-Replica / Multi-AZ)                            |
-|                                     |                                         |
-|                 +-------------------+-------------------+                     |
-|                 |                                       |                     |
-|                 v                                       v                     |
-|     [Persistence & Storage Layer]           [Observability & Telemetry Engine]|
-|      (Encrypted at Rest / KMS)              (Prometheus / OTLP / OpenSearch)  |
-+-------------------------------------------------------------------------------+
+The diagram below details the private network perimeter, isolated node pools, Azure Key Vault integration, and policy guardrails:
+
+![Architecture Blueprint](docs/architecture.svg)
+
+---
+
+## 🚀 Key Features
+
+| Capability | Specification | Architectural Value |
+| :--- | :--- | :--- |
+| **Private Control Plane** | Private AKS cluster with Azure Private DNS | Protects API server from external Internet scans and DDoS attempts |
+| **Azure CNI Overlay** | Pod CIDR `192.168.0.0/16` with overlay routing | Prevents VNet IP exhaustion while preserving native Azure VNet speed |
+| **Dedicated Node Taints** | System Pool: `CriticalAddonsOnly=true:NoSchedule` | Prevents user workloads from starving Kubernetes core control services |
+| **Secrets Store CSI Driver** | In-memory `tmpfs` mounts with 2m auto-rotation | Eliminates static Kubernetes Secret objects stored in etcd |
+| **Azure Policy (Gatekeeper)** | Built-in admission controller guardrails | Enforces non-root containers, drop all capabilities, and CPU/RAM requests |
+| **Workload Identity** | OIDC token exchange via Azure Active Directory | Eliminates service principal credentials and connection strings in code |
+
+---
+
+## 📂 Repository Structure
+
+```tree
+terraform-azure-aks-zero-trust/
+├── .github/
+│   └── workflows/
+│       └── ci.yml                 # Automated Terraform validation pipeline
+├── config/
+│   ├── production.env.example     # Environment variable reference
+│   └── zero_trust_network_policy.yaml # Default-deny Kubernetes NetworkPolicies
+├── docs/
+│   └── architecture.svg           # High-clarity vector architecture visual (White theme)
+├── scripts/
+│   └── healthcheck.sh             # Runtime cluster health verification script
+├── tests/
+│   └── test_validation.py         # Automated pytest test validation suite
+├── .gitattributes                 # Linguist overrides and line ending standardization
+├── LICENSE                        # MIT License
+├── Makefile                       # Lifecycle automation commands
+├── aks.tf                         # Private AKS cluster, OIDC, CNI Overlay, and Addons
+├── keyvault_secrets_provider.tf   # Azure Key Vault, Private Endpoints, and CSI RBAC
+├── main.tf                        # VNet, Subnets, Private DNS, and Managed Identity
+├── network_policies.tf            # Declarative Zero-Trust Kubernetes network policies
+├── node_pools.tf                  # Autoscaling user workload node pool
+├── outputs.tf                     # Exported cluster IDs, OIDC issuer, and Key Vault URIs
+├── providers.tf                   # AzureRM and AzureAD provider settings
+├── terraform.tfvars.example       # Production variable template
+├── variables.tf                   # Strongly validated variable declarations
+├── versions.tf                    # Terraform and Azure provider version locks
+└── README.md                      # Comprehensive production documentation
 ```
 
 ---
 
-## :sparkles: Key Enterprise Capabilities
-
-- :zap: **High Availability & Fault Tolerance:** Eliminates single points of failure via multi-node redundancy and health check probes.
-- :shield: **Zero-Trust Security Posture:** Enforces non-root runtime environments, ephemeral credentials, and automated vulnerability scanning.
-- :chart_with_upwards_trend: **Elastic Autoscaling:** Dynamic resource provisioning based on custom throughput, memory pressure, and queue depth.
-- :mag: **Full-Stack Observability:** Standardized structured telemetry, metrics instrumentation, and distributed request tracing.
-- :package: **GitOps & CI/CD Automation:** Infrastructure and configuration managed declaratively with automated testing and continuous deployment.
-
----
-
-## :file_folder: Repository Directory Structure
-
-```text
-.
-|-- config/              # Declarative configuration and environment definitions
-|-- src/                 # Production source code and manifests
-|-- scripts/             # Operational automation, setup, and maintenance scripts
-|-- tests/               # Comprehensive validation and unit test suites
-|-- LICENSE              # MIT Open Source License
-`-- README.md            # Enterprise architectural documentation
-```
-
----
-
-## :zap: Quick Start & Deployment
+## ⚡ Quick Start Guide
 
 ### Prerequisites
-- Git `>= 2.40`
-- Docker Engine `>= 24.0` / Cloud CLI (AWS / GCP / Azure / Kubernetes)
+- [Terraform CLI](https://developer.hashicorp.com/terraform/downloads) (`>= 1.6.0`)
+- Azure CLI authenticated with Contributor and User Access Administrator permissions:
+  ```bash
+  az login
+  az account show
+  ```
 
-### Deployment Steps
+### Step 1: Clone Repository
 ```bash
-# 1. Clone the repository
-git clone https://github.com/T9113/terraform-azure-aks-zero-trust.git
+git clone https://github.com/tayyabmasood911/terraform-azure-aks-zero-trust.git
 cd terraform-azure-aks-zero-trust
+```
 
-# 2. Inspect and configure environment parameters
-cp config/example.env config/.env
+### Step 2: Configure Environment Variables
+```bash
+cp terraform.tfvars.example terraform.tfvars
+# Adjust location, cluster_name, and node pool sizes as desired
+```
 
-# 3. Validate configurations and syntax
-# Run linters, dry-run validations, or unit test suites
+### Step 3: Initialize Terraform
+```bash
+terraform init
+```
 
-# 4. Deploy workloads / infrastructure
-# Execute deployment manifests or container runtime
+### Step 4: Validate & Plan Execution
+```bash
+terraform validate
+terraform plan -out=tfplan.binary
+```
+
+### Step 5: Provision Infrastructure
+```bash
+terraform apply tfplan.binary
 ```
 
 ---
 
-## :gear: Configuration Reference
+## ⚙️ Configuration Reference
 
-| Parameter | Type | Default | Description |
+### Input Variables (`variables.tf`)
+
+| Variable | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
-| `ENVIRONMENT` | string | `production` | Deployment environment target (`staging`, `production`) |
-| `LOG_LEVEL` | string | `info` | Structured logging verbosity (`debug`, `info`, `warn`, `error`) |
-| `METRICS_ENABLED` | boolean | `true` | Enables real-time Prometheus / OpenTelemetry telemetry export |
-| `TLS_MIN_VERSION` | string | `TLSv1.3` | Minimum allowable TLS protocol version for network traffic |
+| `resource_group_name` | `string` | `"rg-aks-zerotrust-prod"` | Name of resource group |
+| `location` | `string` | `"eastus2"` | Azure datacenter region |
+| `cluster_name` | `string` | `"aks-zerotrust-production"` | AKS cluster identifier |
+| `vnet_cidr` | `string` | `"10.240.0.0/16"` | Virtual Network address space |
+| `aks_subnet_cidr` | `string` | `"10.240.0.0/20"` | Subnet allocated for AKS nodes |
+| `kubernetes_version` | `string` | `"1.29.2"` | Kubernetes control plane version |
+| `system_node_count` | `number` | `3` | System node pool baseline capacity |
+| `user_node_min_count` | `number` | `3` | Workload pool autoscaling minimum |
+| `user_node_max_count` | `number` | `10` | Workload pool autoscaling maximum |
 
 ---
 
-## :lock: Security, Compliance & Governance
+## 🧪 Verification & Automated Testing
 
-1. **Least-Privilege Execution:** Services run under restricted service accounts with zero root permissions.
-2. **Encrypted Data In-Flight & At-Rest:** AES-256 / KMS envelope encryption for persistent state and TLS 1.3 for network transport.
-3. **Automated Supply Chain Security:** All dependencies and container images verified against CVE databases using Trivy and Semgrep.
-4. **Zero-Secret Guarantee:** No hardcoded tokens, passwords, or private keys exist in this codebase.
+Run the automated integrity test suite:
+
+```bash
+# Run tests via Makefile
+make test
+
+# Or run pytest directly
+pytest tests/test_validation.py -v
+```
+
+### Healthcheck Script
+Run the automated runtime health check:
+```bash
+bash scripts/healthcheck.sh
+```
 
 ---
 
-## :bust_in_silhouette: Author & Maintainer
+## 🔒 Security & Compliance Standards
 
-**Tayyab Masood**  
-Cloud Solutions Architect & Senior DevOps Engineer  
-- :globe_with_meridians: **GitHub:** [@T9113](https://github.com/T9113)  
-- :scroll: **Certification:** AWS Certified Solutions Architect - Associate  
+1. **NIST SP 800-207 Zero Trust:** All internal cluster network communication requires explicit authorization; untrusted namespaces cannot query other pods or external endpoints.
+2. **Ephemeral OS Disks:** Nodes execute entirely on host cache storage, ensuring zero state persists across node reboots or scale-in events.
+3. **Hardware Purge Protection:** Key Vault soft-delete and purge protection prevent malicious or accidental credential deletion.
+4. **Vulnerability Reporting:** Review [SECURITY.md](SECURITY.md) for responsible disclosure procedures.
 
 ---
 
-## :page_facing_up: License
+## 👤 Author & Maintainer
 
-This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
+**Tayyab Masood**
+- GitHub: [@tayyabmasood911](https://github.com/tayyabmasood911)
+- LinkedIn: [Tayyab Masood](https://www.linkedin.com/in/tayyabmasood911)
+- Portfolio Showcase: [cloud-devops-portfolio](https://github.com/tayyabmasood911/cloud-devops-portfolio)
+
+---
+
+## 📄 License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.

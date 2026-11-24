@@ -1,0 +1,16 @@
+resource_group_name = "rg-aks-zerotrust-prod"
+location            = "eastus2"
+cluster_name        = "aks-zerotrust-production"
+vnet_cidr           = "10.240.0.0/16"
+aks_subnet_cidr     = "10.240.0.0/20"
+kubernetes_version  = "1.29.2"
+system_node_count   = 3
+user_node_min_count = 3
+user_node_max_count = 10
+
+tags = {
+  Environment = "Production"
+  Owner       = "Tayyab Masood"
+  ManagedBy   = "Terraform"
+  Portfolio   = "github.com/tayyabmasood911"
+}
