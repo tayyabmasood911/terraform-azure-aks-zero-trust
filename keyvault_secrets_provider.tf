@@ -5,14 +5,14 @@
 data "azurerm_client_config" "current" {}
 
 resource "azurerm_key_vault" "vault" {
-  name                        = "kv-aks-${substr(md5(azurerm_resource_group.aks.id), 0, 8)}"
-  location                    = azurerm_resource_group.aks.location
-  resource_group_name         = azurerm_resource_group.aks.name
-  tenant_id                   = data.azurerm_client_config.current.tenant_id
-  sku_name                    = "premium"
-  soft_delete_retention_days  = 90
-  purge_protection_enabled    = true
-  enable_rbac_authorization  = true
+  name                          = "kv-aks-${substr(md5(azurerm_resource_group.aks.id), 0, 8)}"
+  location                      = azurerm_resource_group.aks.location
+  resource_group_name           = azurerm_resource_group.aks.name
+  tenant_id                     = data.azurerm_client_config.current.tenant_id
+  sku_name                      = "premium"
+  soft_delete_retention_days    = 90
+  purge_protection_enabled      = true
+  enable_rbac_authorization     = true
   public_network_access_enabled = false
 
   network_acls {

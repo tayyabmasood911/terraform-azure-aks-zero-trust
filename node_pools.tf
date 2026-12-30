@@ -8,7 +8,7 @@ resource "azurerm_kubernetes_cluster_node_pool" "user" {
   vm_size               = "Standard_D4s_v5"
   vnet_subnet_id        = azurerm_subnet.aks.id
   zones                 = ["1", "2", "3"]
-  
+
   # Elastic Autoscaling
   enable_auto_scaling = true
   min_count           = var.user_node_min_count

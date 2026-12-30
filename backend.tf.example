@@ -1,0 +1,10 @@
+# Copy this file to backend.tf and replace placeholder values before running `terraform init`.
+# Ensure the Azure Storage account uses private access, versioning, and RBAC authorization.
+terraform {
+  backend "azurerm" {
+    resource_group_name  = "REPLACE_WITH_TFSTATE_RG"
+    storage_account_name = "REPLACE_WITH_TFSTATE_SA"
+    container_name       = "tfstate"
+    key                  = "aks-zero-trust-production.terraform.tfstate"
+  }
+}

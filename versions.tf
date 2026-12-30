@@ -10,5 +10,9 @@ terraform {
       source  = "hashicorp/azuread"
       version = "~> 2.45"
     }
+    kubernetes = {
+      source  = "hashicorp/kubernetes"
+      version = "~> 2.27"
+    }
   }
 }

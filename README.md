@@ -57,15 +57,14 @@ terraform-azure-aks-zero-trust/
 │   └── workflows/
 │       └── ci.yml                 # Automated Terraform validation pipeline
 ├── config/
-│   ├── production.env.example     # Environment variable reference
-│   └── zero_trust_network_policy.yaml # Default-deny Kubernetes NetworkPolicies
+│   └── production.env.example     # Environment variable reference
 ├── docs/
 │   └── architecture.svg           # High-clarity vector architecture visual (White theme)
-├── scripts/
-│   └── healthcheck.sh             # Runtime cluster health verification script
 ├── tests/
 │   └── test_validation.py         # Automated pytest test validation suite
 ├── .gitattributes                 # Linguist overrides and line ending standardization
+├── .gitignore                     # Ignore state, tfvars, and local caches
+├── backend.tf.example             # Remote Azure Storage state backend template
 ├── LICENSE                        # MIT License
 ├── Makefile                       # Lifecycle automation commands
 ├── aks.tf                         # Private AKS cluster, OIDC, CNI Overlay, and Addons
@@ -99,11 +98,16 @@ git clone https://github.com/tayyabmasood911/terraform-azure-aks-zero-trust.git
 cd terraform-azure-aks-zero-trust
 ```
 
-### Step 2: Configure Environment Variables
+### Step 2: Configure Remote State & Environment Variables
 ```bash
+cp backend.tf.example backend.tf
+# Replace placeholder Azure Storage values in backend.tf
+
 cp terraform.tfvars.example terraform.tfvars
 # Adjust location, cluster_name, and node pool sizes as desired
 ```
+
+> **Private Cluster Note:** `network_policies.tf` applies `default-deny-all` and `allow-dns-egress` via `kubernetes_network_policy_v1` directly to the cluster. Because `private_cluster_enabled = true`, run `terraform apply` from a runner/bastion inside the peered VNet (or apply equivalent manifests via `az aks command invoke` or Flux/Argo CD).
 
 ### Step 3: Initialize Terraform
 ```bash
@@ -153,10 +157,10 @@ make test
 pytest tests/test_validation.py -v
 ```
 
-### Healthcheck Script
-Run the automated runtime health check:
+For Terraform formatting and validation:
 ```bash
-bash scripts/healthcheck.sh
+make fmt
+make validate
 ```
 
 ---

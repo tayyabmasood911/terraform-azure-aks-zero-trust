@@ -3,11 +3,11 @@
 # ==============================================================================
 
 resource "azurerm_kubernetes_cluster" "aks" {
-  name                = var.cluster_name
-  location            = azurerm_resource_group.aks.location
-  resource_group_name = azurerm_resource_group.aks.name
+  name                       = var.cluster_name
+  location                   = azurerm_resource_group.aks.location
+  resource_group_name        = azurerm_resource_group.aks.name
   dns_prefix_private_cluster = "aks-zero-trust"
-  kubernetes_version  = var.kubernetes_version
+  kubernetes_version         = var.kubernetes_version
 
   # 1. Private Cluster Security
   private_cluster_enabled = true
@@ -34,14 +34,14 @@ resource "azurerm_kubernetes_cluster" "aks" {
 
   # 6. System Node Pool (Tainted for critical addons only)
   default_node_pool {
-    name                 = "system"
-    node_count           = var.system_node_count
-    vm_size              = "Standard_D2s_v5"
-    vnet_subnet_id       = azurerm_subnet.aks.id
-    zones                = ["1", "2", "3"]
+    name                         = "system"
+    node_count                   = var.system_node_count
+    vm_size                      = "Standard_D2s_v5"
+    vnet_subnet_id               = azurerm_subnet.aks.id
+    zones                        = ["1", "2", "3"]
     only_critical_addons_enabled = true
-    os_disk_type         = "Ephemeral"
-    os_disk_size_gb      = 64
+    os_disk_type                 = "Ephemeral"
+    os_disk_size_gb              = 64
 
     upgrade_settings {
       max_surge = "33%"
